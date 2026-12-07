@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.milicar.com.br/sitemap.xml
