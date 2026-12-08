@@ -48,6 +48,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1231201512905156&ev=PageView&noscript=1"></noscript>
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(16,18,16,.96);color:#F4F3EF;border-bottom:1px solid #2a2e29;backdrop-filter:blur(6px)}
@@ -379,7 +380,7 @@ dialog img,dialog video{display:block;max-width:96vw;max-height:94vh;object-fit:
 const WHATS = "5551998948511";            // WhatsApp com DDI e DDD, só dígitos. Ex.: 5551999999999
 const SITE = "https://www.milicar.com.br/";
 const HERO_VIDEO = "";        // ex.: "media/institucional.mp4"
-const ANALYTICS = {ga: "", pixel: ""}; // IDs do Google Analytics (G-XXXX) e Meta Pixel; carregam só em domínio próprio
+const ANALYTICS = {ga: "", pixel: "1231201512905156"}; // IDs do Google Analytics (G-XXXX) e Meta Pixel; carregam só em domínio próprio
 
 /* ===== ESTOQUE (espelho da planilha "Estoque Milicar") =====
    fotos: lista de imagens (a primeira é a capa); video: arquivo do vídeo; entrada: AAAA-MM-DD */
@@ -455,6 +456,7 @@ const sim = () => {
 $("sellForm").addEventListener("submit", e => {
   e.preventDefault();
   const msg = "Olá! " + $("s5").value + ".\nVeículo: " + $("s1").value + " " + $("s2").value + "\nAno: " + $("s3").value + "\nKm: " + $("s4").value + ($("s6").value ? "\nObservações: " + $("s6").value : "");
+  track("Lead", {content_name: "Venda seu carro"});
   window.location.href = wa(msg);
 });
 
@@ -507,6 +509,7 @@ const showDetail = c => {
     navigator.clipboard.writeText(link).then(() => { $("copied").textContent = "Link copiado. Cole onde quiser compartilhar."; }, () => { $("copied").textContent = link; });
   });
   document.title = nome(c) + " · Milicar";
+  track("ViewContent", {content_ids: [c.id], content_type: "product", content_name: nome(c), value: c.preco, currency: "BRL"});
 };
 
 /* ===== rotas ===== */
@@ -527,6 +530,13 @@ window.addEventListener("hashchange", route);
 /* ===== analytics (só funciona em domínio próprio) ===== */
 if (ANALYTICS.ga) { const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ANALYTICS.ga; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag("js", new Date()); gtag("config", ANALYTICS.ga); }
 if (ANALYTICS.pixel) { !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js"); fbq("init", ANALYTICS.pixel); fbq("track", "PageView"); }
+
+const track = (ev, data) => { try { if (window.fbq) fbq("track", ev, data || {}); } catch (_) {} };
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="https://wa.me"]'); if (!a) return;
+  const h = location.hash.slice(1); const c = h.startsWith("v-") ? cars.find(x => "v-" + x.id === h) : null;
+  track("Lead", c ? {content_ids: [c.id], content_type: "product", content_name: nome(c), value: c.preco, currency: "BRL"} : {content_name: (a.textContent || "WhatsApp").trim()});
+});
 
 /* ===== início ===== */
 $("ctaContact").href = wa("Olá! Vim pelo site da Milicar e quero falar com vocês.");
