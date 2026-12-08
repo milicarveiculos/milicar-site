@@ -42,3 +42,7 @@ with open("catalogo.csv", "w", newline="", encoding="utf-8") as f:
         for i, x in enumerate(imgs[:MAXIMG]): row[f"image[{i}].url"] = BASE + x
         w.writerow(row)
 print("ok; fora do catálogo:", "; ".join(fora) or "nenhum")
+
+# Mantém estoque.html (página em texto lida pelo agente do WhatsApp) junto com o feed.
+import runpy
+runpy.run_path(str(__import__("pathlib").Path(__file__).with_name("gerar_estoque.py")), run_name="__main__")
