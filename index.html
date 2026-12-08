@@ -509,7 +509,7 @@ const showDetail = c => {
     navigator.clipboard.writeText(link).then(() => { $("copied").textContent = "Link copiado. Cole onde quiser compartilhar."; }, () => { $("copied").textContent = link; });
   });
   document.title = nome(c) + " · Milicar";
-  track("ViewContent", {content_ids: [c.id], content_type: "product", content_name: nome(c), value: c.preco, currency: "BRL"});
+  track("ViewContent", {content_ids: [c.id], content_type: "vehicle", content_name: nome(c), value: c.preco, currency: "BRL"});
 };
 
 /* ===== rotas ===== */
@@ -535,7 +535,7 @@ const track = (ev, data) => { try { if (window.fbq) fbq("track", ev, data || {})
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="https://wa.me"]'); if (!a) return;
   const h = location.hash.slice(1); const c = h.startsWith("v-") ? cars.find(x => "v-" + x.id === h) : null;
-  track("Lead", c ? {content_ids: [c.id], content_type: "product", content_name: nome(c), value: c.preco, currency: "BRL"} : {content_name: (a.textContent || "WhatsApp").trim()});
+  track("Lead", c ? {content_ids: [c.id], content_type: "vehicle", content_name: nome(c), value: c.preco, currency: "BRL"} : {content_name: (a.textContent || "WhatsApp").trim()});
 });
 
 /* ===== início ===== */
