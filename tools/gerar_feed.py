@@ -1,26 +1,42 @@
-"""Gera catalogo.csv (feed de produtos da Meta) a partir de cars.json.
-Uso: python3 tools/gerar_feed.py  (rodar na raiz do repositório)"""
+"""Gera catalogo.csv no formato de catálogo de VEÍCULOS da Meta a partir de cars.json.
+Uso: python3 tools/gerar_feed.py  (rodar na raiz do repositório)
+Carros sem foto, preço, km ou cor ficam de fora (campos obrigatórios da Meta)."""
 import csv, json
 BASE = "https://www.milicar.com.br/"
+CIDADE = {"address.city": "Porto Alegre", "address.region": "RS", "address.country": "BR",
+          "latitude": "-30.0346", "longitude": "-51.2177"}
+BODY = {"Hatch": "HATCHBACK", "Sedã": "SEDAN", "SUV": "SUV", "Picape": "TRUCK", "Moto": "OTHER"}
+MAXIMG = 10
 cars = json.load(open("cars.json", encoding="utf-8"))
-cols = ["id", "title", "description", "availability", "condition", "price", "sale_price", "link", "image_link", "additional_image_link", "brand", "google_product_category"]
+cols = ["vehicle_id", "title", "description", "url", "make", "model", "year", "mileage.value", "mileage.unit",
+        "body_style", "price", "exterior_color", "state_of_vehicle", "availability", "transmission", "trim",
+        "dealer_name", "dealer_phone"] + list(CIDADE) + [f"image[{i}].url" for i in range(MAXIMG)]
+fora = []
 with open("catalogo.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f); w.writerow(cols)
+    w = csv.DictWriter(f, fieldnames=cols); w.writeheader()
     for c in cars:
         fotos = c.get("fotos") or []
-        if not fotos or not c.get("preco"):
-            continue  # a Meta exige imagem e preço
+        falta = [n for n, v in [("foto", fotos), ("preço", c.get("preco")), ("km", c.get("km")), ("cor", c.get("cor"))] if not v]
+        if falta:
+            fora.append(f'{c["id"]} (falta {", ".join(falta)})'); continue
         nome = " ".join(x for x in [c["marca"], c["modelo"], c.get("versao", ""), str(c["ano"])] if x)
-        partes = [nome + "."]
-        if c.get("km"): partes.append(f'{c["km"]:,} km.'.replace(",", "."))
-        if c.get("cambio"): partes.append(f'Câmbio {c["cambio"].lower()}.')
-        if c.get("donos"): partes.append(c["donos"] + ".")
-        if c.get("proc"): partes.append(c["proc"] + ".")
-        if c.get("opc"): partes.append("Opcionais: " + c["opc"] + ".")
+        p = [nome + "."]
+        p.append(f'{c["km"]:,} km.'.replace(",", "."))
+        if c.get("cambio"): p.append(f'Câmbio {c["cambio"].lower()}.')
+        if c.get("donos"): p.append(c["donos"] + ".")
+        if c.get("proc"): p.append(c["proc"] + ".")
+        if c.get("opc"): p.append("Opcionais: " + c["opc"] + ".")
         if c.get("fipe") and c["fipe"] > c["preco"]:
-            partes.append(f'R$ {c["fipe"] - c["preco"]:,} abaixo da FIPE.'.replace(",", "."))
-        partes.append("Milicar, Porto Alegre.")
-        extra = ",".join(BASE + x for x in fotos[1:10])
-        w.writerow([c["id"], nome[:150], " ".join(partes)[:5000], "in stock", "used", f'{c["preco"]:.2f} BRL', "",
-                    BASE + "#v-" + c["id"], BASE + (c.get("capa") or fotos[0]), extra, c["marca"], "Vehicles & Parts > Vehicles > Motor Vehicles > Cars, Trucks & Vans"])
-print("ok")
+            p.append(f'R$ {c["fipe"] - c["preco"]:,} abaixo da FIPE.'.replace(",", "."))
+        p.append("Milicar, Porto Alegre. WhatsApp (51) 99894-8511.")
+        row = {"vehicle_id": c["id"], "title": nome[:500], "description": " ".join(p)[:5000],
+               "url": BASE + "#v-" + c["id"], "make": c["marca"], "model": c["modelo"], "year": c["ano"],
+               "mileage.value": c["km"], "mileage.unit": "KM", "body_style": BODY.get(c.get("cat"), "OTHER"),
+               "price": f'{c["preco"]} BRL', "exterior_color": c["cor"], "state_of_vehicle": "Used",
+               "availability": "available", "transmission": c.get("cambio", "").replace("Automático", "Automatic"),
+               "trim": c.get("versao", ""), "dealer_name": "Milicar", "dealer_phone": "+5551998948511", **CIDADE}
+        imgs = [c["capa"]] if c.get("capa") else []
+        imgs += [x for x in fotos if x not in imgs]
+        for i, x in enumerate(imgs[:MAXIMG]): row[f"image[{i}].url"] = BASE + x
+        w.writerow(row)
+print("ok; fora do catálogo:", "; ".join(fora) or "nenhum")
