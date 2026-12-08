@@ -3,8 +3,10 @@ Uso: python3 tools/gerar_feed.py  (rodar na raiz do repositório)
 Carros sem foto, preço, km ou cor ficam de fora (campos obrigatórios da Meta)."""
 import csv, json
 BASE = "https://www.milicar.com.br/"
-CIDADE = {"address.city": "Porto Alegre", "address.region": "RS", "address.country": "BR",
-          "latitude": "-30.0346", "longitude": "-51.2177"}
+# Endereço onde os veículos ficam (pátio atual). Trocar pela loja da Av. Polônia na inauguração.
+CIDADE = {"address": json.dumps({"addr1": "Rua Conde de Porto Alegre, 1203", "city": "Canoas", "region": "RS",
+                                 "postal_code": "92110-120", "country": "BR"}, ensure_ascii=False),
+          "latitude": "-29.9393", "longitude": "-51.1725"}
 BODY = {"Hatch": "HATCHBACK", "Sedã": "SEDAN", "SUV": "SUV", "Picape": "TRUCK", "Moto": "OTHER"}
 MAXIMG = 10
 cars = json.load(open("cars.json", encoding="utf-8"))
