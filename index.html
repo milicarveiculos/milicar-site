@@ -391,7 +391,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
 const kmf = v => v == null ? "Consultar" : v.toLocaleString("pt-BR") + " km";
-const nome = c => c.marca + " " + c.modelo + " " + c.versao + " " + c.ano;
+const nome = c => [c.marca, c.modelo, c.versao, c.ano].filter(Boolean).join(" ");
 const wa = msg => "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
 const num = s => { const n = parseFloat(String(s).replace(/\./g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
 const fipeTxt = c => c.fipe && c.fipe > c.preco ? brl(c.fipe - c.preco) + " abaixo da FIPE" : "";
@@ -411,7 +411,7 @@ const uniq = a => [...new Set(a)].sort((x, y) => String(x).localeCompare(String(
 const fillFilters = () => {
 uniq(cars.map(c => c.marca)).forEach(m => $("fb").add(new Option(m, m)));
 uniq(cars.map(c => c.cat)).forEach(m => $("fc").add(new Option(m, m)));
-uniq(cars.map(c => c.ano)).reverse().forEach(y => $("fy").add(new Option(y, y)));
+uniq(cars.map(c => c.ano).filter(Boolean)).reverse().forEach(y => $("fy").add(new Option(y, y)));
 };
 [...$("fp").options].slice(1).forEach(o => o.text = brl(+o.value));
 [...$("fk").options].slice(1).forEach(o => o.text = (+o.value).toLocaleString("pt-BR") + " km");
@@ -423,13 +423,13 @@ const cardHTML = c => {
   return '<article class="card"><a href="#v-' + c.id + '" class="ph" aria-label="Ver detalhes do ' + esc(nome(c)) + '">' + media +
     (c.video ? '<span class="vtag"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1v8l7-4z" fill="#F4F3EF"/></svg>Vídeo</span>' : "") + '</a>' +
     '<div class="cb"><span class="brandm">' + esc(c.marca) + '</span><h3>' + esc(c.modelo) + '</h3><p class="ver">' + esc(c.versao) + '</p>' +
-    '<div class="specs"><span>' + c.ano + '</span><span>' + esc(kmf(c.km)) + '</span><span>' + esc(c.cambio) + '</span></div>' +
+    '<div class="specs"><span>' + (c.ano || 'Ano a confirmar') + '</span><span>' + esc(kmf(c.km)) + '</span><span>' + esc(c.cambio) + '</span></div>' +
     '<div class="pr"><b>' + (c.preco ? brl(c.preco) : "Consulte") + '</b>' + (f ? '<span class="fipe">' + esc(f) + '</span>' : "") + '</div>' +
     '<a class="btn line" href="#v-' + c.id + '">Ver detalhes</a></div></article>';
 };
 const applyFilters = () => {
   const q = $("fq").value.trim().toLowerCase(), b = $("fb").value, ct = $("fc").value, p = +$("fp").value || Infinity, k = +$("fk").value || Infinity, y = +$("fy").value || 0, t = $("ft").value, s = $("fs").value;
-  let list = cars.filter(c => (!q || (c.marca + " " + c.modelo + " " + c.versao).toLowerCase().includes(q)) && (!b || c.marca === b) && (!ct || c.cat === ct) && (c.preco || 0) <= p && (c.km == null ? k === Infinity : c.km <= k) && c.ano >= y && (!t || c.cambio === t));
+  let list = cars.filter(c => (!q || (c.marca + " " + c.modelo + " " + c.versao).toLowerCase().includes(q)) && (!b || c.marca === b) && (!ct || c.cat === ct) && (c.preco || 0) <= p && (c.km == null ? k === Infinity : c.km <= k) && (c.ano || 9999) >= y && (!t || c.cambio === t));
   if (s === "asc") list.sort((a, z) => a.preco - z.preco);
   else if (s === "desc") list.sort((a, z) => z.preco - a.preco);
   else list.sort((a, z) => (z.entrada || "").localeCompare(a.entrada || "") || z.ord - a.ord);
@@ -471,7 +471,7 @@ const showDetail = c => {
   const items = [...(c.video ? [{t: "v", s: c.video}] : []), ...c.fotos.map(s => ({t: "i", s}))];
   const f = fipeTxt(c);
   const desc = [nome(c) + (c.donos ? ", " + c.donos.toLowerCase() : "") + (c.km != null ? ", com " + kmf(c.km) : "") + ", câmbio " + c.cambio.toLowerCase() + ".", c.proc ? c.proc.replace(/^./, m => m.toUpperCase()) + "." : ""].join(" ");
-  const rows = [["Marca", c.marca], ["Modelo", c.modelo], ["Versão", c.versao], ["Ano", c.ano], ["Quilometragem", kmf(c.km)], ["Câmbio", c.cambio], ["Motor", c.motor], ["Categoria", c.cat], ["Proprietários", c.donos || "Consultar"]];
+  const rows = [["Marca", c.marca], ["Modelo", c.modelo], ["Versão", c.versao], ["Ano", c.ano || "Consultar"], ["Quilometragem", kmf(c.km)], ["Câmbio", c.cambio], ["Motor", c.motor], ["Categoria", c.cat], ["Proprietários", c.donos || "Consultar"]];
   $("dwrap").innerHTML =
     '<a class="back" href="#estoque">← Voltar ao estoque</a>' +
     '<div class="dgrid"><div>' +
@@ -483,7 +483,7 @@ const showDetail = c => {
       '<div class="sect"><h2>Procedência</h2><p class="lead">' + esc(c.proc ? c.proc.replace(/^./, m => m.toUpperCase()) : "Informações de procedência sob consulta. Pergunte pelo histórico completo do veículo.") + '</p></div>' +
     '</div><aside class="panel">' +
       '<span class="brandm">' + esc(c.marca) + '</span><h1>' + esc(c.modelo + " " + c.versao) + '</h1>' +
-      '<div class="specs"><span>' + c.ano + '</span><span>' + esc(kmf(c.km)) + '</span><span>' + esc(c.cambio) + '</span></div>' +
+      '<div class="specs"><span>' + (c.ano || 'Ano a confirmar') + '</span><span>' + esc(kmf(c.km)) + '</span><span>' + esc(c.cambio) + '</span></div>' +
       '<div class="pr"><b>' + (c.preco ? brl(c.preco) : "Consulte") + '</b>' + (f ? '<span class="fipe">' + esc(f) + '</span>' : "") + '</div>' +
       '<div class="acts">' +
         '<a class="btn champ" href="' + wa("Olá! Tenho interesse no " + nome(c) + " que vi no site da Milicar.") + '">Conversar no WhatsApp</a>' +

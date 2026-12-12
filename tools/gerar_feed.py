@@ -18,10 +18,10 @@ with open("catalogo.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader()
     for c in cars:
         fotos = c.get("fotos") or []
-        falta = [n for n, v in [("foto", fotos), ("preço", c.get("preco")), ("km", c.get("km")), ("cor", c.get("cor"))] if not v]
+        falta = [n for n, v in [("foto", fotos), ("preço", c.get("preco")), ("km", c.get("km")), ("cor", c.get("cor")), ("ano", c.get("ano"))] if not v]
         if falta:
             fora.append(f'{c["id"]} (falta {", ".join(falta)})'); continue
-        nome = " ".join(x for x in [c["marca"], c["modelo"], c.get("versao", ""), str(c["ano"])] if x)
+        nome = " ".join(x for x in [c["marca"], c["modelo"], c.get("versao", ""), str(c["ano"] or "")] if x)
         p = [nome + "."]
         p.append(f'{c["km"]:,} km.'.replace(",", "."))
         if c.get("cambio"): p.append(f'Câmbio {c["cambio"].lower()}.')

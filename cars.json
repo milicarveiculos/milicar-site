@@ -330,5 +330,32 @@
   "video": "",
   "capa": "img/soul-1-card.jpg",
   "cor": "Branco"
+ },
+ {
+  "id": "volkswagen-t-cross",
+  "marca": "Volkswagen",
+  "modelo": "T-Cross",
+  "versao": "Comfortline",
+  "cat": "SUV",
+  "ano": null,
+  "km": 81000,
+  "cambio": "Automático",
+  "motor": "1.0 turbo",
+  "donos": "Único dono",
+  "preco": 119900,
+  "fipe": null,
+  "opc": "Versão Design View; Bancos em couro premium; Interior Dark/Black; Painel Exclusivo da versão Comfortline; ACC; Frenagem Autônoma de Emergência com detector de pedestres; Painel em TFT; Multimídia VW Play; Ar-Condicionado Digital: Climatronic Touch de última geração; Faróis Full LED; Rodas de Liga Leve: Aro 17\" com acabamento diamantado; Praticidade: Chave presencial (Kessy) com partida por botão, sensores de estacionamento dianteiros e traseiros, e câmera de ré de alta resolução.",
+  "proc": "Manual do proprietário e chave reserva",
+  "capa": "img/tcross-1-card.jpg",
+  "fotos": [
+   "img/tcross-1.jpg",
+   "img/tcross-2.jpg",
+   "img/tcross-3.jpg",
+   "img/tcross-4.jpg",
+   "img/tcross-5.jpg",
+   "img/tcross-6.jpg",
+   "img/tcross-7.jpg"
+  ],
+  "video": ""
  }
 ]

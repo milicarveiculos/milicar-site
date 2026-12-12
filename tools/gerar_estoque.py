@@ -26,7 +26,7 @@ def e(t):
 
 
 def bloco(c):
-    nome = f"{c['marca']} {c['modelo']} {c.get('versao', '')} {c['ano']}".replace("  ", " ")
+    nome = " ".join(str(x) for x in [c['marca'], c['modelo'], c.get('versao', ''), c.get('ano')] if x)
     linhas = [
         ("Preço", brl(c.get("preco")) or "a confirmar com o Matheus"),
         ("Tabela FIPE", brl(c.get("fipe"))),
@@ -51,7 +51,7 @@ def bloco(c):
 def main():
     carros = json.loads((RAIZ / "cars.json").read_text(encoding="utf-8"))
     hoje = date.today().strftime("%d/%m/%Y")
-    lista = "\n".join(f"<li>{e(c['marca'])} {e(c['modelo'])} {e(c.get('versao',''))} {e(c['ano'])} – {brl(c.get('preco'))}</li>"
+    lista = "\n".join(f"<li>{e(c['marca'])} {e(c['modelo'])} {e(c.get('versao',''))} {e(c.get('ano') or '')} – {brl(c.get('preco'))}</li>"
                       for c in carros)
     corpo = "\n\n".join(bloco(c) for c in carros)
     pagina = f"""<!DOCTYPE html>
