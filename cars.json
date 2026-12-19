@@ -315,7 +315,7 @@
   "donos": "",
   "preco": 39900,
   "fipe": 42553,
-  "opc": "",
+  "opc": "Rodas de liga leve, faróis de neblina, rack de teto, volante multifuncional, som original, câmera de ré, limpador e desembaçador traseiro, bancos em tecido preto com grafismo Soul",
   "proc": "",
   "fotos": [
    "img/soul-1.jpg",
@@ -392,6 +392,29 @@
   ],
   "video": "",
   "cor": "Branco"
+ },
+ {
+  "id": "nissan-kicks-2024",
+  "marca": "Nissan",
+  "modelo": "Kicks",
+  "versao": "Sense",
+  "cat": "SUV",
+  "ano": 2024,
+  "km": 33000,
+  "cambio": "Automático",
+  "motor": "1.6",
+  "donos": "Único dono",
+  "preco": 98900,
+  "fipe": 99400,
+  "opc": "Rodas de liga leve, faróis com regulagem elétrica e acendimento automático, DRL, lanternas em LED, rack de teto prata e antena barbatana, câmbio CVT, piloto automático, ar-condicionado, direção elétrica, vidros e retrovisores elétricos com repetidor em LED, bancos em tecido Zero Gravity com ajuste de altura do motorista, banco traseiro bipartido 60/40, volante com ajustes de altura e profundidade, central multimídia touchscreen de 7\" com Apple CarPlay/Android Auto e Bluetooth",
+  "proc": "Manual do proprietário e chave reserva",
+  "capa": "img/kicks-1-card.jpg",
+  "fotos": [
+   "img/kicks-1.jpg",
+   "img/kicks-2.jpg"
+  ],
+  "video": "",
+  "cor": "Preto"
  },
  {
   "id": "yamaha-nmax-160-2022",
