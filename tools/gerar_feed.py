@@ -30,7 +30,7 @@ with open("catalogo.csv", "w", newline="", encoding="utf-8") as f:
         if c.get("opc"): p.append("Opcionais: " + c["opc"] + ".")
         if c.get("fipe") and c["fipe"] > c["preco"]:
             p.append(f'R$ {c["fipe"] - c["preco"]:,} abaixo da FIPE.'.replace(",", "."))
-        p.append("Milicar, Porto Alegre. WhatsApp (51) 99894-8511.")
+        p.append("Milicar, Canoas/RS. WhatsApp (51) 99894-8511.")
         row = {"vehicle_id": c["id"], "title": nome[:500], "description": " ".join(p)[:5000],
                "url": BASE + "#v-" + c["id"], "make": c["marca"], "model": c["modelo"], "year": c["ano"],
                "mileage.value": c["km"], "mileage.unit": "KM", "body_style": BODY.get(c.get("cat"), "OTHER"),

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Milicar Veículos | Seminovos com procedência em Porto Alegre</title>
-<meta name="description" content="Milicar: compra, venda e troca de veículos seminovos com procedência em Porto Alegre e região. Estoque selecionado, financiamento e avaliação do seu usado.">
+<title>Milicar Veículos | Seminovos com procedência em Canoas</title>
+<meta name="description" content="Milicar: compra, venda e troca de veículos seminovos com procedência em Canoas, Porto Alegre e região. Estoque selecionado, financiamento e avaliação do seu usado.">
 <link rel="canonical" href="https://www.milicar.com.br/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#101210">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.milicar.com.br/">
-<meta property="og:image" content="https://www.milicar.com.br/img/og.jpg">
+<meta property="og:image" content="https://www.milicar.com.br/img/og-milicar.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Milicar">
-<meta property="og:title" content="Milicar Veículos · Porto Alegre">
+<meta property="og:title" content="Milicar Veículos · Canoas/RS">
 <meta property="og:description" content="Veículos selecionados com critério. Negociações conduzidas com transparência.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
@@ -100,7 +100,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
 <section class="hero" id="inicio" aria-label="Apresentação">
   <div class="txt">
     <div>
-      <p class="kick" style="color:#B8A582">Milicar · Porto Alegre</p>
+      <p class="kick" style="color:#B8A582">Milicar · Canoas</p>
       <h1>O próximo nível da sua conquista.</h1>
     </div>
     <div>
@@ -131,7 +131,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
     <div class="dif"><svg viewBox="0 0 36 36" fill="none" stroke="#B8A582" stroke-width="1.3"><path d="M18 3l12 5v9c0 8-5 13-12 16C11 30 6 25 6 17V8z"/><path d="M12 18l4 4 8-9"/></svg><h3>Procedência verificada</h3><p>Histórico conhecido, revisões e manual. Passagem por leilão, sinistro ou enchente é sempre informada.</p></div>
     <div class="dif"><svg viewBox="0 0 36 36" fill="none" stroke="#B8A582" stroke-width="1.3"><rect x="7" y="4" width="22" height="28"/><path d="M12 11h12M12 17h12M12 23h7"/></svg><h3>Transparência</h3><p>Preço, quilometragem e condições por escrito, antes de você decidir.</p></div>
     <div class="dif"><svg viewBox="0 0 36 36" fill="none" stroke="#B8A582" stroke-width="1.3"><path d="M5 14h20l-5-5M31 22H11l5 5"/></svg><h3>Seu carro na troca</h3><p>Avaliação do seu usado e uso do valor como parte do pagamento.</p></div>
-    <div class="dif"><svg viewBox="0 0 36 36" fill="none" stroke="#B8A582" stroke-width="1.3"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 4"/></svg><h3>Desde 2018</h3><p>Experiência em compra e venda de veículos em Porto Alegre e região.</p></div>
+    <div class="dif"><svg viewBox="0 0 36 36" fill="none" stroke="#B8A582" stroke-width="1.3"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 4"/></svg><h3>Desde 2018</h3><p>Experiência em compra e venda de veículos na Grande Porto Alegre.</p></div>
   </div>
 </section>
 
@@ -370,7 +370,7 @@ dialog img,dialog video{display:block;max-width:96vw;max-height:94vh;object-fit:
   <div class="wrap" id="dwrap"></div>
 </section>
 
-<footer><div class="wrap"><span>Milicar · Compra, venda e troca de veículos · Porto Alegre, RS</span><span id="wnote"></span><a href="estoque.html" style="color:inherit">Estoque completo em lista</a></div></footer>
+<footer><div class="wrap"><span>Milicar · Compra, venda e troca de veículos · Canoas, RS</span><span id="wnote"></span><a href="estoque.html" style="color:inherit">Estoque completo em lista</a></div></footer>
 
 <dialog id="dlg" aria-label="Mídia em tela cheia"><button class="x" id="dlgX" aria-label="Fechar">×</button><div id="dlgB"></div></dialog>
 
@@ -505,7 +505,7 @@ const showDetail = c => {
   if ($("thumbs")) $("thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.k); });
   $("dSim").addEventListener("click", () => { $("fv").value = c.preco; sim(); });
   $("dShare").addEventListener("click", () => {
-    const link = SITE + "#v-" + c.id;
+    const link = SITE + "v/" + c.id + "/";
     navigator.clipboard.writeText(link).then(() => { $("copied").textContent = "Link copiado. Cole onde quiser compartilhar."; }, () => { $("copied").textContent = link; });
   });
   document.title = nome(c) + " · Milicar";
@@ -522,7 +522,7 @@ const route = () => {
   }
   const was = document.body.classList.contains("vd");
   document.body.classList.remove("vd");
-  document.title = "Milicar Veículos | Seminovos com procedência em Porto Alegre";
+  document.title = "Milicar Veículos | Seminovos com procedência em Canoas";
   if (was && h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
 };
 window.addEventListener("hashchange", route);

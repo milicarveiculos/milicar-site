@@ -79,6 +79,8 @@ def main():
 """
     (RAIZ / "estoque.html").write_text(pagina, encoding="utf-8")
     print(f"estoque.html gerado com {len(carros)} carros")
+    import runpy
+    runpy.run_path(str(RAIZ / "tools" / "gerar_paginas.py"), run_name="__main__")
 
 
 if __name__ == "__main__":
