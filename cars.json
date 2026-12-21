@@ -1,30 +1,5 @@
 [
  {
-  "id": "hyundai-hb20-comfort-2025",
-  "marca": "Hyundai",
-  "modelo": "HB20",
-  "versao": "Comfort 1.0",
-  "cat": "Hatch",
-  "ano": 2025,
-  "km": 19000,
-  "cambio": "Manual",
-  "motor": "1.0 aspirado",
-  "donos": "Único dono",
-  "preco": 71900,
-  "fipe": 72728,
-  "opc": "Câmera de ré, direção elétrica, piloto automático, multimídia com espelhamento, computador de bordo, volante multifuncional, vidros elétricos, trava elétrica, retrovisores elétricos, farol com regulagem de altura, controle de estabilidade",
-  "proc": "Manual do proprietário com revisões carimbadas, carro íntegro e sem batidas",
-  "capa": "img/comfort-1-card.jpg",
-  "fotos": [
-   "img/comfort-1.jpg",
-   "img/comfort-2.jpg",
-   "img/comfort-3.jpg",
-   "img/comfort-4.jpg"
-  ],
-  "video": "",
-  "cor": "Prata"
- },
- {
   "id": "hyundai-hb20-turbo-2025",
   "marca": "Hyundai",
   "modelo": "HB20",
@@ -100,36 +75,6 @@
    "img/sense-17.jpg"
   ],
   "video": "media/sense.mp4",
-  "cor": "Prata"
- },
- {
-  "id": "peugeot-208-2018",
-  "marca": "Peugeot",
-  "modelo": "208",
-  "versao": "1.2 PureTech",
-  "cat": "Hatch",
-  "ano": 2018,
-  "km": 123000,
-  "cambio": "Manual",
-  "motor": "1.2 PureTech",
-  "donos": "",
-  "preco": 41900,
-  "fipe": 41511,
-  "opc": "Direção elétrica, ar-condicionado, multimídia com espelhamento, computador de bordo, vidros elétricos, travas elétricas, retrovisores elétricos",
-  "proc": "Manual do proprietário",
-  "capa": "img/p208-1-card.jpg",
-  "fotos": [
-   "img/p208-1.jpg",
-   "img/p208-2.jpg",
-   "img/p208-3.jpg",
-   "img/p208-4.jpg",
-   "img/p208-5.jpg",
-   "img/p208-6.jpg",
-   "img/p208-7.jpg",
-   "img/p208-8.jpg",
-   "img/p208-9.jpg"
-  ],
-  "video": "media/p208.mp4",
   "cor": "Prata"
  },
  {
