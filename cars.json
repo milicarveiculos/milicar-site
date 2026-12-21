@@ -281,28 +281,6 @@
   "cor": "Branco"
  },
  {
-  "id": "honda-cb-300r-2015",
-  "marca": "Honda",
-  "modelo": "CB 300R",
-  "versao": "300 cc",
-  "cat": "Moto",
-  "ano": 2015,
-  "km": 88000,
-  "cambio": "Manual",
-  "motor": "300 cc",
-  "donos": "",
-  "preco": 13900,
-  "fipe": 13805,
-  "opc": "Pintura personalizada",
-  "proc": "",
-  "capa": "img/cb300-1-card.jpg",
-  "fotos": [
-   "img/cb300-1.jpg"
-  ],
-  "video": "",
-  "cor": "Branco"
- },
- {
   "id": "kia-soul-2012",
   "marca": "Kia",
   "modelo": "Soul",
