@@ -50,6 +50,7 @@ def bloco(c):
 
 def main():
     carros = json.loads((RAIZ / "cars.json").read_text(encoding="utf-8"))
+    carros.sort(key=lambda c: c.get("preco") or 0, reverse=True)  # do mais caro ao mais barato
     hoje = date.today().strftime("%d/%m/%Y")
     lista = "\n".join(f"<li>{e(c['marca'])} {e(c['modelo'])} {e(c.get('versao',''))} {e(c.get('ano') or '')} – {brl(c.get('preco'))}</li>"
                       for c in carros)
